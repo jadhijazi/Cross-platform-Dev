@@ -1,0 +1,285 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, "Segoe UI", sans-serif;
+  background: #eef2ff;
+  padding: 2rem 1.5rem;
+}
+
+.app-header {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border: 1px solid #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.app-header h1 {
+  font-size: 1.8rem;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.header-controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.task-counter {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.badge {
+  background: #e0e7ff;
+  color: #1e40af;
+  padding: 0.2rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.filter-section {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+select {
+  padding: 0.5rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.8rem;
+  font-family: inherit;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.column {
+  background: white;
+  border-radius: 1.2rem;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+}
+
+.column-title {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid #3b82f6;
+  padding-left: 0.6rem;
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-height: 200px;
+  margin-bottom: 1rem;
+}
+
+.task-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 0.8rem 1rem;
+}
+
+.task-title {
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.task-desc {
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.task-metadata {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+}
+
+.priority-badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.priority-high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.priority-medium {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.priority-low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+button {
+  background: #3b82f6;
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.75rem;
+}
+
+button:hover {
+  background: #2563eb;
+}
+
+.delete-btn {
+  background: #ef4444;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+
+.btn-add-task {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.btn-clear-done {
+  background: #64748b;
+}
+
+.modal,
+.modal,
+.modal-overlay {
+  display: none;
+}
+
+.modal:not([hidden]) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-overlay:not([hidden]) {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 999;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 400px;
+  z-index: 1001;
+  position: relative;
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+  width: 100%;
+  padding: 0.6rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.inline-edit-input {
+  width: 100%;
+  padding: 0.4rem;
+  border: 2px solid #3b82f6;
+  border-radius: 0.5rem;
+}
+
+.fade-out {
+  animation: slideOut 0.3s ease-out forwards;
+}
+
+@keyframes slideOut {
+  from {
+    opacity: 1;
+    max-height: 500px;
+    margin-bottom: 0.8rem;
+  }
+  to {
+    opacity: 0;
+    max-height: 0;
+    margin-bottom: 0;
+  }
+}
+
+.is-hidden {
+  display: none;
+}
+
+.task-desc {
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.3rem;
+  transition: background 0.2s;
+}
+
+.task-desc:hover {
+  background: #e0e7ff;
+}
+
+.priority-badge {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.priority-badge:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 700px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
